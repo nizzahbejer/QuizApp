@@ -1,0 +1,227 @@
+body {
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f7e6ff;
+    margin: 0;
+}
+
+.quiz-container {
+    background: white;
+    width: 90%;
+    max-width: 600px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    text-align: center;
+    position: relative;
+}
+
+h1 {
+    color: #8a2be2;
+    margin-bottom: 20px;
+}
+
+
+
+#question-box {
+    background: #e6ccff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+}
+
+
+
+/* ===== Choices ===== */
+.choice {
+    background: #ffd6e7;
+    padding: 12px;
+    border-radius: 12px;
+    margin: 10px 0;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.choice:nth-child(even) {
+    background: #ffccdd;
+}
+
+.choice:hover {
+    transform: scale(1.02);
+}
+
+.choice.disabled {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.choice.correct {
+    background: #8aff8a !important;
+    color: #084d08;
+}
+
+.choice.wrong {
+    background: #ff8080 !important;
+    color: white;
+}
+
+
+
+
+
+/* ===== Sad popup ===== */
+#sadPopup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    background: rgba(255, 200, 230, 0.9);
+    padding: 20px;
+    border-radius: 20px;
+    z-index: 999;
+}
+
+
+
+/* ===== Star-shaped Next button ===== */
+.star-btn {
+    display: none;
+    width: 100px;
+    height: 100px;
+    background: #ffeb3b;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    clip-path: polygon(
+        50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+        50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+    );
+    margin: 20px auto 0;
+    transition: 0.2s;
+    color: #000;
+}
+
+.star-btn:hover {
+    background: #fff176;
+    transform: scale(1.1);
+}
+
+.star-btn:active {
+    transform: scale(0.9);
+}
+
+
+
+
+
+/* ===== Score Box ===== */
+#scoreBox {
+    display: none;
+    margin-top: 20px;
+    transition: all 0.5s;
+}
+
+#scoreTitle {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #8a2be2;
+}
+
+#scoreValue {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #ff69b4;
+}
+
+#scoreWord {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #ba55d3;
+}
+
+#reactionEmoji {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.score-buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.score-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: #ffd6e7;
+    color: #8a2be2;
+    transition: 0.2s;
+}
+
+.score-btn:hover {
+    background: #ffccdd;
+}
+
+
+
+/* =====  History ===== */
+#history {
+    display: none;
+    margin-top: 20px;
+    text-align: left;
+}
+
+
+
+
+
+/* ===== Shake animation ===== */
+.shake {
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+    100% { transform: translateX(0); }
+}
+
+
+
+/* ===== Explosion ===== */
+.explosion {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    margin-left: -100px;
+    margin-top: -100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff0, #f00);
+    animation: explode 0.7s forwards;
+    z-index: 1000;
+}
+
+@keyframes explode {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+}

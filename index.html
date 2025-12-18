@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Quiz App</title>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="quiz1.css">
+
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="quiz-container">
+        <h1>Computer Parts Quiz</h1>
+
+
+
+        <!-- Question -->
+        <div id="question-box"></div>
+
+
+
+        <!-- Choices -->
+        <div id="choices"></div>
+
+
+
+        <!-- Star-shaped Next button -->
+        <button id="nextBtn" class="star-btn">Next</button>
+
+    
+
+        <!-- Sad Popup -->
+        <div id="sadPopup">😢</div>
+
+
+        
+        <!-- Score Box -->
+        <div id="scoreBox">
+            <div id="scoreTitle">Score</div>
+            <div id="scoreValue"></div>
+            <div id="scoreWord"></div>
+            <div id="reactionEmoji"></div>
+
+            <div class="score-buttons">
+
+                <button id="againBtn" class="score-btn">Again</button>
+                <button id="historyBtn" class="score-btn">History</button>
+            </div>
+        </div>
+
+    
+        
+        <!-- History Section -->
+        <div id="history"></div>
+    </div>
+
+    
+    <!-- JavaScript -->
+    <script src="quiz1.js"></script>
+</body>
+</html>
